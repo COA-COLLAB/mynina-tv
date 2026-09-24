@@ -373,6 +373,25 @@ function onPlayerStateChange(event) {
   }
 }
 
+// ── Anti-accents fullName (bug API /registration Muvi sur caractères accentués) ──
+// L'API /registration de Muvi casse sur les caractères accentués (bug confirmé
+// par leur support). On les retire au fil de la saisie plutôt que de bloquer
+// l'utilisateur avec un message d'erreur après coup.
+function stripAccents(v) {
+  return v.normalize("NFD").replace(/[̀-ͯ]/g, "");
+}
+const fullNameInput = document.getElementById("fullName");
+if (fullNameInput) {
+  fullNameInput.addEventListener("input", (e) => {
+    const cleaned = stripAccents(e.target.value);
+    if (cleaned !== e.target.value) {
+      const pos = e.target.selectionStart;
+      e.target.value = cleaned;
+      e.target.setSelectionRange(pos, pos);
+    }
+  });
+}
+
 // ── Init ──
 document.addEventListener("DOMContentLoaded", () => {
   initReveal();
