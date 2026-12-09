@@ -226,7 +226,7 @@
                     <a href="cgv.html" class="site-footer-link">Conditions générales de vente</a>
                     <a href="cgu.html" class="site-footer-link">Conditions d'utilisation</a>
                     <a href="confidentialite.html" class="site-footer-link">Confidentialité</a>
-                    <a id="chatBtn" class="chat-trigger site-footer-chatBtn" href="javascript:void(0)" aria-label="Ouvrir le chat">
+                    <a id="chatBtn" class="chat-trigger site-footer-chatBtn" href="https://aide.mynina.tv" target="_blank" rel="noopener" aria-label="Ouvrir le chat">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2h3v3l4-3h9a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM6 9h12v2H6V9zm0-4h12v2H6V5zm0 8h8v2H6v-2z" /></svg>
                         Chat
                     </a>
@@ -244,8 +244,8 @@
                 et vous connecter avec les identifiants que vous venez de créer.
             </p>
             <div class="store-buttons">
-                <a href="https://cutt.ly/MyNina-Appstore" target="_blank" rel="noopener noreferrer" class="btn">▶ Google Play</a>
-                <a href="https://cutt.ly/MyNina-Appstore" target="_blank" rel="noopener noreferrer" class="btn"> App Store</a>
+                <a href="https://cutt.ly/MyNina-Playstore" target="_blank" rel="noopener noreferrer" class="btn">▶ Google Play</a>
+                <a href="https://cutt.ly/MyNina-Appstore" target="_blank" rel="noopener noreferrer" class="btn">🍎 App Store</a>
             </div>
             <div class="row">
                 <button data-close="success" class="close">Fermer</button>
@@ -264,22 +264,6 @@
             </div>
         </div>
     </div>
-
-    <!-- TAWK.TO -->
-    <script type="text/javascript">
-        var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
-        Tawk_API.onLoad = function () {
-            if (Tawk_API.hideWidget) Tawk_API.hideWidget();
-        };
-        (function () {
-            var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
-            s1.async = true;
-            s1.src = 'https://embed.tawk.to/68762b98b00c4c190e1ca14f/1j06pkjdv';
-            s1.charset = 'UTF-8';
-            s1.setAttribute('crossorigin', '*');
-            s0.parentNode.insertBefore(s1, s0);
-        })();
-    </script>
 
     <!-- JS principal (sans Vite) -->
     <script>
@@ -421,7 +405,7 @@
                 if (textResponse.toLowerCase().includes("exist")) { document.getElementById('modalDuplicate').classList.add('show'); return; }
                 rememberEmail(email);
                 const msg = document.getElementById('modalMessage');
-                msg.innerHTML = `Félicitations, <strong>${fullName.replace(/[<>&]/g, '')}</strong> !<br/>Votre compte a été créé avec succès.`;
+                msg.innerHTML = `Félicitations, <strong>${fullName.replace(/[<>&]/g, '')}</strong> !<br/>Votre compte MyNina a bien été créé. Téléchargez l'application et connectez-vous avec l'email et le mot de passe que vous venez de choisir pour accéder à vos séries.`;
                 document.getElementById('modalSuccess').classList.add('show');
                 form.reset(); updateDialPreview();
             } catch (err) {
@@ -439,12 +423,21 @@
         buildCarousel();
         initForm();
 
+        // ── Anti-accents fullName (bug API /registration Muvi) ──
+        const fullNameInput = document.getElementById('fullName');
+        if (fullNameInput) {
+            fullNameInput.addEventListener('input', (e) => {
+                const cleaned = e.target.value.normalize('NFD').replace(/[̀-ͯ]/g, '');
+                if (cleaned !== e.target.value) {
+                    const pos = e.target.selectionStart;
+                    e.target.value = cleaned;
+                    e.target.setSelectionRange(pos, pos);
+                }
+            });
+        }
+
         document.querySelectorAll('.modal-backdrop')?.forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('show'); }));
         document.querySelectorAll('.close')?.forEach(b => b.addEventListener('click', () => { b.closest('.modal-backdrop')?.classList.remove('show'); }));
-
-        document.getElementById('chatBtn')?.addEventListener('click', function () {
-            if (window.Tawk_API) { if (Tawk_API.showWidget) Tawk_API.showWidget(); if (Tawk_API.maximize) Tawk_API.maximize(); }
-        });
 
         const params = new URLSearchParams(window.location.search);
         ['utm_source', 'utm_medium', 'utm_campaign'].forEach(key => {
